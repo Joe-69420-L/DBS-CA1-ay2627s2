@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Envs
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+*.log
+
+# Zips/backups
+*.zip
+*.backup
+
+# OS files
+.DS_Store
+Thumbs.db
