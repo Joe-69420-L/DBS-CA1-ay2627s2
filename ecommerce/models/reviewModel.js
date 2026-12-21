@@ -23,4 +23,10 @@ const getReviews = async (memberId) => {
   return result.rows;
 };
 
-module.exports = { createReview, updateReview, deleteReview, getReviews };
+// Products the member can still review (completed orders, not yet reviewed)
+const getReviewableProducts = async (memberId) => {
+  const result = await query("SELECT * FROM get_reviewable_products($1)", [memberId]);
+  return result.rows;
+};
+
+module.exports = { createReview, updateReview, deleteReview, getReviews, getReviewableProducts };

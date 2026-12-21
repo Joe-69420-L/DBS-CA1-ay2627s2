@@ -161,3 +161,30 @@ BEGIN
 END;
 $$
 LANGUAGE plpgsql;
+
+
+-- get_reviewable_products (FUNCTION): products the member can still review
+-- gets products from their completed orders that they have not reviewed yet
+CREATE OR REPLACE FUNCTION get_reviewable_products(p_member_id INT)
+RETURNS TABLE (
+    product_id   INT,
+    product_name VARCHAR
+)
+AS $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM member m WHERE m.id = p_member_id) THEN
+        RAISE EXCEPTION 'Member not found.';
+    END IF;
+
+    RETURN QUERY
+    SELECT DISTINCT p.id, p.name
+    FROM sale_order so
+    JOIN sale_order_item soi ON soi.sale_order_id = so.id
+    JOIN product p ON p.id = soi.product_id
+    WHERE so.member_id = p_member_id
+      AND so.status = 'COMPLETED'
+      AND p.id NOT IN (SELECT r.product_id FROM review r WHERE r.member_id = p_member_id)
+    ORDER BY p.name;
+END;
+$$
+LANGUAGE plpgsql;

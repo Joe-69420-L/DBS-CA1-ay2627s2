@@ -53,4 +53,13 @@ const deleteReview = async (req, res) => {
   }
 };
 
-module.exports = { createReview, getReviews, updateReview, deleteReview, handleDbError };
+const getReviewableProducts = async (req, res) => {
+  try {
+    const products = await reviewModel.getReviewableProducts(req.user.id);
+    res.json({ success: true, products });
+  } catch (err) {
+    handleDbError(err, res);
+  }
+};
+
+module.exports = { createReview, getReviews, updateReview, deleteReview, getReviewableProducts, handleDbError };
