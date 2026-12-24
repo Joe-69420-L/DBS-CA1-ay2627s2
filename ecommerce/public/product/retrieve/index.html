@@ -82,6 +82,18 @@
 
   </main>
 
+  <!-- Reviews & comments modal (opened by "View Reviews" on a product card) -->
+  <div id="reviewsModal" class="modal hidden" onclick="closeReviews(event)">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Reviews</h2>
+        <button class="modal-close" onclick="closeReviews()">&times;</button>
+      </div>
+      <div id="modalMessage" class="message hidden"></div>
+      <div id="reviewsContainer">Loading reviews...</div>
+    </div>
+  </div>  
+
   <footer class="footer">
     <p>© 2025 HydroMax Shop · ST0525 Database Systems CA1</p>
   </footer>
