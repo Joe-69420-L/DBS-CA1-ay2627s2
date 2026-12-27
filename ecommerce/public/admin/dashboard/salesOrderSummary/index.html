@@ -179,6 +179,34 @@
             </select>
           </div>
 
+          <!-- Age Group Filter -->
+          <div class="filter-group">
+            <label class="filter-label">Age Group</label>
+            <select id="ageGroupFilter" class="filter-input">
+              <option value="">All Age Groups</option>
+              <option value="Under 18">Under 18</option>
+              <option value="18-24">18-24</option>
+              <option value="25-34">25-34</option>
+              <option value="35-44">35-44</option>
+              <option value="45-54">45-54</option>
+              <option value="55+">55+</option>
+            </select>
+          </div>
+
+          <!-- Group By (switches between the detail and summary views) -->
+          <div class="filter-group">
+            <label class="filter-label">Group By</label>
+            <select id="groupBy" class="filter-input">
+              <option value="none">No Grouping (Order Details)</option>
+              <option value="product">Product (Top Sellers)</option>
+              <option value="category">Product Category</option>
+              <option value="member">Customer</option>
+              <option value="gender">Gender</option>
+              <option value="age_group">Age Group</option>
+              <option value="month">Month</option>
+            </select>
+          </div>          
+
         </div>
 
         <!-- Search Button -->
@@ -201,7 +229,7 @@
 
         <div class="table-wrapper">
           <table class="data-table" id="summaryTable">
-            <thead>
+            <thead id="summaryTableHead">
               <tr>
                 <th>Order ID</th>
                 <th>Order Date</th>
