@@ -270,15 +270,37 @@ function resetFilters() {
 }
 
 // =============================================================
-// TODO: Implement this function to export the table as CSV
-// This function should:
+// Export the table as CSV
 // 1. Read the table rows from the HTML table
 // 2. Convert the rows to CSV format
 // 3. Trigger a file download
 // =============================================================
 function exportCSV() {
-// Optional: Students to implement this function 
-// TODO: later
+  const messageEl = document.getElementById("message");
+  const tableRows = document.querySelectorAll("#summaryTable tr");
+  const hasData = !document.querySelector("#summaryTableBody .table-placeholder");
+
+  if (!hasData) {
+    showMessage(messageEl, "No data to export. Please search first.", "error");
+    return;
+  }
+
+  // 1 & 2. Each cell becomes "text", with any " inside doubled (CSV rule)
+  const csv = Array.from(tableRows)
+    .map((tr) =>
+      Array.from(tr.querySelectorAll("th, td"))
+        .map((cell) => `"${cell.textContent.trim().replace(/"/g, '""')}"`)
+        .join(",")
+    )
+    .join("\n");
+
+  // 3. Download as a file
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `sales_order_summary_${formatDate(new Date())}.csv`;
+  link.click();
+  URL.revokeObjectURL(link.href);
 }
 
 
